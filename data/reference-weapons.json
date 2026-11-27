@@ -1,0 +1,42 @@
+{
+  "$comment": "DRAFT reference data. confidence: A=primary, B=reliable secondary, C=forum/blog, null=missing. Do not use for gameplay until fields are at least B. See docs/biblioteca/02-armi-munizioni.md",
+  "version": "0.1.0",
+  "ammunition": [
+    {
+      "id": "556x45_m855a1",
+      "bulletMassKg": { "value": 0.00402, "confidence": "B" },
+      "bcG7": { "value": 0.149, "confidence": "C", "source": "Litz via ar15.com forum" },
+      "bcG1": { "value": 0.291, "confidence": "C", "source": "Litz via ar15.com forum" },
+      "muzzleVelocityMps": [
+        { "barrelIn": 14.5, "value": 904, "sd": 6, "confidence": "C" },
+        { "barrelIn": 20, "value": 954, "sd": 5.5, "confidence": "C" }
+      ],
+      "chargeMassKg": { "value": null, "confidence": null }
+    },
+    {
+      "id": "556x45_m855",
+      "bulletMassKg": { "value": 0.00402, "confidence": "B" },
+      "bcG7": { "value": null, "confidence": null },
+      "muzzleVelocityMps": [],
+      "chargeMassKg": { "value": null, "confidence": null }
+    },
+    {
+      "id": "762x51_m80",
+      "bulletMassKg": { "value": 0.00965, "confidence": "B" },
+      "bcG7": { "value": null, "confidence": null },
+      "muzzleVelocityMps": [],
+      "chargeMassKg": { "value": null, "confidence": null }
+    }
+  ],
+  "weapons": [
+    {
+      "id": "carbine_556_145",
+      "massKg": { "value": 3.4, "confidence": "C" },
+      "barrelIn": 14.5,
+      "twistInPerTurn": 7,
+      "twistDirection": "right",
+      "mechanicalDispersionMoa": { "value": 2.5, "confidence": "C", "note": "conflicting sources: 2.5 vs 5 MOA" },
+      "recoilGasFactor": { "value": 1.75, "confidence": "B", "source": "SAAMI (secondhand)" }
+    }
+  ]
+}
