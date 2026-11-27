@@ -22,3 +22,13 @@ Glance è uno **strumento di allenamento della mira e della reattività per gioc
 
 ## Rischio principale (non eliminabile, solo misurabile)
 **Non esiste evidenza controllata che gli aim trainer migliorino le prestazioni nei giochi.** È dimostrato che misurano la mira in modo affidabile e che si migliora *dentro* l'allenatore. Il trasferimento è un'ipotesi (vedi `biblioteca/08` §1). Mitigazione: rendere il trasferimento *plausibile* (sensibilità, FOV e regole identiche al gioco di destinazione) e misurabile (statistiche esportabili).
+
+## Emendamento 1 (2026-11-27): il poligono come gioco "da piattello"
+Visione dichiarata dal committente:
+> Il poligono deve essere un gioco il più possibile divertente, con risorse molto limitate, e con l'idea che saper sparare nel poligono significhi essere bravi anche altrove: una specie di tiro al piattello. Non replichiamo gli scenari degli altri giochi. Il giocatore bravo è quello che intercetta il bersaglio (anche in movimento), lo segue con il mirino correggendo gli scostamenti, anticipa in base a velocità relative, distanza e arma, e colpisce, magari alla testa.
+
+Conseguenze:
+- Le **abilità nucleo** sono acquisizione, tracking, correzione, anticipo e precisione sulla testa. Ogni funzionalità va giustificata rispetto a queste.
+- L'ipotesi di trasferimento ("bravo qui → bravo altrove") resta un'**ipotesi**. Il principio di specificità dell'apprendimento motorio suggerisce che si trasferiscano meglio le componenti percettive (lettura della velocità, previsione) di quelle motorie, che si trasferiscono solo con sensibilità coincidente. Quindi la **conversione esatta della sensibilità resta obbligatoria**.
+- Il divertimento deve nascere dalla **padronanza leggibile** (come nel piattello), non dal caos.
+- Il punto P2 (profili archetipo) va riesaminato: con questa visione è l'arma a definire il comportamento.
