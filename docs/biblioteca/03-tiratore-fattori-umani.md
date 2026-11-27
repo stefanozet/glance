@@ -1,5 +1,8 @@
 # Il tiratore: fattori umani ed effetti fisiologici
 
+> 📦 **Priorità bassa** (ADR-002): utile per un eventuale profilo "milsim" e per la sezione shoot/no-shoot (§4). I FPS di riferimento usano poca sway, al massimo sull'ottica dei fucili di precisione con il trattenere il respiro.
+
+
 > Stato: **v0.1**. È l'area **più delicata**: la letteratura è scarsa, spesso con campioni piccoli e risultati contrastanti. Ogni parametro di gioco qui derivato è una *calibrazione di design ispirata ai dati*, non una misura.
 
 ## 1. Oscillazione della mira (sway / "wobble area")

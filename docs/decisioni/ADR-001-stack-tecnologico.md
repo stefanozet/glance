@@ -1,6 +1,6 @@
 # ADR-001: stack tecnologico
 
-- **Stato:** PROPOSTO (in attesa di conferma)
+- **Stato:** PROPOSTO (in attesa di conferma) · aggiornato dopo ADR-002
 - **Data:** 2026-11-27
 
 ## Contesto
@@ -26,7 +26,7 @@ Fonti: [Utsubo 2026](https://www.utsubo.com/blog/threejs-vs-babylonjs-vs-playcan
 - `packages/client`: three.js (`WebGPURenderer` con fallback WebGL2), Rapier (WASM) per collisioni e raycast, Web Audio API.
 - Tooling: Vite, Vitest (unit e test numerici di balistica), Playwright (smoke test E2E e screenshot di regressione; Chromium già disponibile), ESLint con regola `no-console`.
 - Hosting fase 1: **GitHub Pages** o Cloudflare Pages, gratuiti e statici.
-- Multiplayer (futuro): server Node con **Colyseus** che importa `packages/sim`; da rivalutare con un prototipo.
+- Multiplayer (futuro, budget zero): **Cloudflare Workers + Durable Objects** (piano gratuito), un oggetto per stanza, che importa `packages/sim`. Colyseus su VPS resta l'alternativa con budget (vedi `biblioteca/05` §5). *Aggiornato dopo ADR-002.*
 
 ## Perché non Babylon.js (l'alternativa seria)
 Babylon offre "di serie" più cose che con three.js dovremo integrare: physics plugin, GUI, inspector, gestione degli asset. È una scelta **legittima**, e se il team preferisce un engine "batteries-included" va ripresa in considerazione. Le ragioni per three.js:

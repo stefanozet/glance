@@ -30,3 +30,19 @@ La lag compensation classica è pensata per *hitscan* (raggio istantaneo). Con p
 Trasporto: WebSocket (TCP, head-of-line blocking) oggi; **WebTransport** (QUIC, datagrammi non affidabili) è la direzione giusta per un FPS. Il supporto browser va verificato al momento della fase multiplayer.
 
 ⚠️ Le affermazioni su Colyseus vengono in buona parte dalla documentazione del vendor: vanno verificate con un prototipo.
+
+## 5. Budget zero e assenza di anti-cheat (decisione ADR-002, D5)
+
+### Hosting gratuito
+- **Cloudflare Workers + Durable Objects** sono disponibili nel piano *Workers Free* da aprile 2025, con 100.000 richieste/giorno e 13.000 GB-s/giorno. Superata una soglia, le operazioni falliscono fino al reset delle 00:00 UTC. I Durable Object inattivi in hibernation non consumano durata ([changelog Cloudflare](https://developers.cloudflare.com/changelog/2025-04-07-durable-objects-free-tier/), [pricing](https://developers.cloudflare.com/durable-objects/platform/pricing)).
+- Corrisponde bene al "poligono condiviso": **un Durable Object per stanza**, WebSocket, TypeScript. Il core `packages/sim` gira lì senza modifiche, e questo conferma la scelta di tenerlo puro.
+- ⚠️ Va verificato come i *messaggi* WebSocket vengono conteggiati rispetto alla quota di richieste. Determina quanti giocatori e quale tick-rate restano gratis.
+- Conseguenza: **Colyseus non gira su Durable Objects** (richiede un processo Node). Diventa l'alternativa se in futuro ci sarà un budget per un VPS.
+- Ripiego a costo zero: P2P WebRTC (serve comunque un signaling, e un TURN per alcune reti). Lo sconsiglio come prima scelta: complesso e senza un'autorità.
+
+### Senza anti-cheat: rendere l'imbroglio inutile, non impossibile
+Un aimbot lato client nel browser è banale da scrivere: **va dato per scontato**. Strategie:
+1. **Niente classifiche globali competitive** nella fase condivisa. Le classifiche sono tra amici o per stanza, dove l'imbroglio interessa a pochi.
+2. **Validazione per re-simulazione:** lo scenario ha un seed e la simulazione è deterministica, quindi il server può rigiocare il log degli input e verificare che il punteggio dichiarato sia *coerente*. Questo blocca la falsificazione del punteggio, non l'aimbot (che produce input validi).
+3. **Controlli di plausibilità:** tempi di reazione stabilmente sotto ~100 ms, velocità angolari o accelerazioni del mirino non umane, assenza di micro-correzioni. Sono euristiche con falsi positivi, quindi segnalano e non bannano.
+4. **Server autoritativo sul gameplay condiviso** (posizione dei bersagli, hit registration), anche se la stanza è amichevole.

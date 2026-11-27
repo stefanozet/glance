@@ -1,5 +1,8 @@
 # Balistica esterna
 
+> 📦 **Archivio / priorità bassa** (ADR-002): Glance simula i FPS, non la realtà. La balistica *da gioco* è in `07-meccaniche-fps.md` §3.
+
+
 > Stato: **v0.1** · Affidabilità complessiva: media. Le formule sono standard, mentre i coefficienti numerici vanno verificati sulle fonti primarie (vedi `99-fonti.md`).
 
 ## 1. Modello raccomandato: punto materiale (3-DOF) con drag tabellato G7/G1

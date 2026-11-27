@@ -2,36 +2,40 @@
 
 > Documento vivo per il dialogo. Ogni punto chiuso diventa un ADR in `decisioni/`.
 
-## A. Assunzioni della richiesta che vanno messe alla prova
+## Chiusi (giro 1, vedi ADR-002)
+- ✅ Scopo: aim trainer che simula le convenzioni dei FPS moderni, non la realtà.
+- ✅ Balistica realistica fuori scopo. Resta una balistica *da gioco*: velocità finita e caduta.
+- ✅ Stile grafico pulito.
+- ✅ Armi: pistola, carabina, fucile, ispirate a modelli reali.
+- ✅ Bersagli: fissi, a scomparsa, in movimento, civili da non colpire.
+- ✅ Multiplayer: poligono condiviso, budget zero, nessun anti-cheat dedicato.
 
-1. **"Fuoco realistico" e "videogioco" non coincidono.** Un poligono reale è in gran parte *noia controllata*: ci si mette in posizione, si respira, si spara, si va a controllare il bersaglio. Va deciso se il prodotto è un **simulatore** (obiettivo: fedeltà misurabile e trasferibile) o un **gioco con fisica credibile** (obiettivo: sensazione). Le due cose portano a tuning, UI e metriche di successo diverse.
-2. **La balistica è il fattore meno visibile alle distanze tipiche di un poligono.** A 25–100 m dominano il tiratore e la dispersione meccanica (vedi `biblioteca/01` §5). Se tutti i bersagli sono vicini, investire in G7, spin drift e atmosfera serve al multiplayer futuro, non all'esperienza attuale.
-3. **"Solo risorse gratuite" + "standard professionali"** si scontrano sull'arma in prima persona e sull'audio (vedi `biblioteca/06`). Il software gratuito basta; gli *asset* gratuiti di qualità AAA no.
-4. **Mouse e tastiera sono un input poco "realistico".** Il mouse è più stabile di qualsiasi mano umana: tutta la sway va *aggiunta* artificialmente sopra un input perfetto. Funziona, ma produce una sensazione da "lottare contro il gioco". Alternative da considerare: gamepad, giroscopio del telefono, WebXR (dove la sway reale delle mani c'è già).
-5. **"Riusabile per un multiplayer"** è un vincolo forte e costa subito: simulazione deterministica, separazione sim/render, RNG con seed. Ne vale la pena solo se il multiplayer è un obiettivo reale e non una possibilità remota.
+## Obiezioni al giro 1 (da discutere)
+1. **"Trascuriamo la balistica" è in parte incompatibile con "simuliamo Battlefield e CoD".** Entrambi usano proiettili con velocità finita e caduta: CoD dal 2018, Battlefield da sempre (`biblioteca/07` §3). Proposta: una balistica semplice (velocità più gravità, nessun drag), con `hitscan` attivabile per profilo.
+2. **"Simulare BF e CoD" non è un unico obiettivo.** I due giochi hanno sensibilità, FOV, TTK e logiche di rinculo diverse, e diverse tra un capitolo e l'altro. Il trasferimento dipende soprattutto dal far coincidere **sensibilità (cm/360), FOV e moltiplicatore ADS** con il gioco dell'utente. Il "realismo da gioco" del rinculo conta meno.
+3. **Il valore del prodotto non è dimostrato.** Non esistono studi controllati sul trasferimento degli aim trainer ai giochi (`biblioteca/08` §1).
+4. **Il mercato è occupato** da Aim Lab e KovaaK's, gratuiti o quasi e maturi. Senza un *perché noi* il progetto rischia di essere un clone. Differenzianti possibili: nessuna installazione (browser), **latenza di rete simulata** (`07` §6), **shoot/no-shoot** con civili, poligono condiviso con amici.
+5. **"Nomi di modelli esistenti":** il precedente favorevole (Humvee v. Activision) è statunitense e riguarda un grande editore (`biblioteca/09`). Proposta: designazioni militari come M4A1 e M17, nessun marchio commerciale come Glock o Colt.
 
-## B. Domande per te (in ordine di impatto)
-
+## Domande aperte (giro 2)
 | # | Domanda | Perché conta | Mia proposta di default |
 |---|---|---|---|
-| 1 | Simulatore o gioco? (punto A1) | guida tutto il tuning | gioco con fisica *calibrata sui dati* e modalità analisi |
-| 2 | Distanze dei bersagli? | stabilisce se la balistica è visibile | 25 / 50 / 100 / 200 / 300 m |
-| 3 | Quali armi nella fase 1? | dati, asset, rinculo | carabina 5,56 + pistola 9 mm |
-| 4 | Armi reali con nome o generiche? | IP/marchi | generiche, con prestazioni ispirate a quelle reali |
-| 5 | Mire: metalliche, red dot, ottica? | l'ottica ingrandita è costosa da renderizzare bene (picture-in-picture) | metalliche + red dot; ottica in fase 2 |
-| 6 | Posizioni di tiro? | moltiplicatore della sway | in piedi, in ginocchio, appoggiato al bancone |
-| 7 | Bersagli? | gameplay e punteggio | carta ISSF/NRA con punteggio, piastre d'acciaio reattive (suono e oscillazione) |
-| 8 | Piattaforme e input? | mobile = budget GPU molto più basso | desktop mouse+tastiera prima; gamepad dopo |
-| 9 | Orizzonte multiplayer: competitivo PvP o cooperativo/poligono condiviso? | anti-cheat, server autoritativo, costi | poligono condiviso (co-op) come primo passo |
-| 10 | Budget di prestazioni e device minimo? | qualità grafica | portatile con GPU integrata a 60 fps |
-| 11 | Lingua dell'interfaccia e pubblico? | contenuti, rating | IT + EN |
-| 12 | Raffica/automatico? | più complessità per rinculo e audio | solo semiautomatico in fase 1 |
+| 1 | "Fucile" significa fucile d'assalto o fucile di precisione? | cambia ottica, rinculo e tipo di esercizi | **fucile di precisione bolt-action** con ottica: completa la gamma (corto/medio/lungo raggio) |
+| 2 | "Reattività al fuoco" significa reazione alla comparsa del bersaglio, o reazione a *essere colpiti* (soppressione, flinch dello schermo)? | la seconda richiede un nemico che spara | entrambe; la prima in fase 1 |
+| 3 | Quale differenziante prioritario rispetto ad Aim Lab/KovaaK's? (obiezione 4) | guida la roadmap | browser + latenza simulata + shoot/no-shoot |
+| 4 | Ci sono giochi di destinazione prioritari per il convertitore di sensibilità? | i valori di yaw di CoD/BF vanno misurati empiricamente | serie CoD moderna, BF6, CS2, Valorant |
+| 5 | Mire: metalliche, red dot, ottica variabile? | l'ottica ingrandita è costosa da renderizzare bene | red dot e metalliche; ottica 4–8× sul fucile di precisione |
+| 6 | Il giocatore si muove nella zona di tiro (strafe, accovacciarsi) o resta fermo? | il movimento cambia spread e allenamento | movimento libero nella zona di tiro |
+| 7 | Piattaforme: solo desktop mouse+tastiera? E il gamepad (CoD e BF si giocano molto con il pad, e lì c'è l'aim assist)? | simulare l'aim assist del pad è un problema diverso | desktop mouse+tastiera in fase 1, gamepad in fase 2 |
+| 8 | Account e statistiche persistenti? | "budget zero" esclude un database a pagamento | salvataggio locale più esportazione; cloud in seguito |
+| 9 | Lingua: IT + EN? | | IT + EN |
 
-## C. Rischi identificati
+## Rischi aggiornati
 | Rischio | Prob. | Impatto | Mitigazione |
 |---|---|---|---|
-| Asset 3D/audio sotto lo standard dichiarato | alta | alto | art direction stilizzata; modellazione propria; budget eventuale in fase 2 |
-| Parametri di sway/stress non supportati dai dati | alta | medio | dichiararli come tuning; modalità analisi; playtest |
-| Dati balistici di fonte debole | media | basso a distanze brevi | dataset con livelli di affidabilità; test contro un solutore indipendente |
-| Contenuti con armi: policy delle piattaforme/store | media | medio | contesto sportivo/poligono; nessuna violenza su persone |
-| three.js richiede più infrastruttura di un engine | media | medio | sim separata; adottare librerie mature (Rapier, postprocessing) |
+| Trasferimento ai giochi non reale o non percepito | media | **alto** | conversione esatta di sensibilità e FOV; statistiche oneste; nessuna promessa |
+| Prodotto percepito come clone di Aim Lab/KovaaK's | alta | alto | differenzianti espliciti (obiezione 4) |
+| Quota gratuita di Cloudflare insufficiente per il poligono condiviso | media | medio | tick-rate basso; misurare prima; Durable Objects in hibernation |
+| Cheating nel poligono condiviso | alta | basso (senza classifiche globali) | `biblioteca/05` §5 |
+| Contestazioni IP su nomi di armi o riferimenti ai giochi | bassa | alto | `biblioteca/09` §2–3 |
+| Latenza del browser che falsa i tempi di reazione | alta | medio | misurarla e dichiararla (`08` §4) |
