@@ -31,4 +31,5 @@ Conseguenze:
 - Le **abilità nucleo** sono acquisizione, tracking, correzione, anticipo e precisione sulla testa. Ogni funzionalità va giustificata rispetto a queste.
 - L'ipotesi di trasferimento ("bravo qui → bravo altrove") resta un'**ipotesi**. Il principio di specificità dell'apprendimento motorio suggerisce che si trasferiscano meglio le componenti percettive (lettura della velocità, previsione) di quelle motorie, che si trasferiscono solo con sensibilità coincidente. Quindi la **conversione esatta della sensibilità resta obbligatoria**.
 - Il divertimento deve nascere dalla **padronanza leggibile** (come nel piattello), non dal caos.
-- Il punto P2 (profili archetipo) va riesaminato: con questa visione è l'arma a definire il comportamento.
+- P2 rivisto: profili archetipo **eliminati** in fase 1; è l'arma a definire il comportamento.
+- P3 chiuso: pedane fisse da seed e punteggio come misura dell'abilità (vedi `00-punti-aperti.md`).
