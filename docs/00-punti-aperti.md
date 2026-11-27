@@ -12,10 +12,11 @@
 
 ## Chiusi (giro 2)
 - ✅ **P1 · Balistica da gioco:** solo proiettili con velocità finita e gravità (opzione B), niente hitscan. Pubblico di riferimento: giocatori di BF/CoD. Motivazione: a media distanza conta l'anticipo (≈63 cm a 100 m su un bersaglio a 5 m/s con proiettile a 800 m/s), non la caduta.
+- ✅ **P2 · Profili di gioco:** due profili archetipo, "arcade veloce" (stile CoD) e "tattico" (stile BF), preimpostati e senza nomi dei giochi. Modalità avanzata rinviata. Sensibilità, FOV e moltiplicatore ADS sono impostazioni dell'utente, indipendenti dal profilo e replicate esattamente. *Aperto:* l'utente conosce i cm/360 o solo il valore del gioco? → confluisce in D4 (convertitore).
 
 ## Obiezioni al giro 1 (da discutere)
 1. ~~**"Trascuriamo la balistica" è in parte incompatibile con "simuliamo Battlefield e CoD".** Entrambi usano proiettili con velocità finita e caduta: CoD dal 2018, Battlefield da sempre (`biblioteca/07` §3). Proposta: una balistica semplice (velocità più gravità, nessun drag), con `hitscan` attivabile per profilo.~~ → chiuso (P1)
-2. **"Simulare BF e CoD" non è un unico obiettivo.** I due giochi hanno sensibilità, FOV, TTK e logiche di rinculo diverse, e diverse tra un capitolo e l'altro. Il trasferimento dipende soprattutto dal far coincidere **sensibilità (cm/360), FOV e moltiplicatore ADS** con il gioco dell'utente. Il "realismo da gioco" del rinculo conta meno.
+2. ~~**"Simulare BF e CoD" non è un unico obiettivo.** I due giochi hanno sensibilità, FOV, TTK e logiche di rinculo diverse, e diverse tra un capitolo e l'altro. Il trasferimento dipende soprattutto dal far coincidere **sensibilità (cm/360), FOV e moltiplicatore ADS** con il gioco dell'utente. Il "realismo da gioco" del rinculo conta meno.~~ → chiuso (P2)
 3. **Il valore del prodotto non è dimostrato.** Non esistono studi controllati sul trasferimento degli aim trainer ai giochi (`biblioteca/08` §1).
 4. **Il mercato è occupato** da Aim Lab e KovaaK's, gratuiti o quasi e maturi. Senza un *perché noi* il progetto rischia di essere un clone. Differenzianti possibili: nessuna installazione (browser), **latenza di rete simulata** (`07` §6), **shoot/no-shoot** con civili, poligono condiviso con amici.
 5. **"Nomi di modelli esistenti":** il precedente favorevole (Humvee v. Activision) è statunitense e riguarda un grande editore (`biblioteca/09`). Proposta: designazioni militari come M4A1 e M17, nessun marchio commerciale come Glock o Colt.
