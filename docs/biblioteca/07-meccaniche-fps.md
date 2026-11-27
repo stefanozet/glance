@@ -19,7 +19,7 @@ Simulare un FPS significa riprodurre le **regole** che il giocatore ha interiori
 ## 3. Proiettili
 - **CoD moderno:** proiettili simulati con velocità finita da *Black Ops 4* in poi. "Hitscan" in gergo indica armi tanto veloci da sembrarlo ([Charlie Intel](https://charlieintel.com/call-of-duty-warzone/warzone-hitscan-124158), [GamesRadar](https://www.gamesradar.com/heres-why-call-of-duty-modern-warfares-weapons-may-feel-a-little-different-than-youre-used-to)).
 - **Battlefield:** proiettili con caduta storica. BF6 è percepito come più "piatto" dei precedenti ⚠️ (forum EA).
-- **Modello per Glance:** velocità costante più gravità scalabile (`g_eff`), niente drag. In alternativa, un drag lineare opzionale. Il profilo può impostare `hitscan: true`.
+- **Modello per Glance (deciso, P1):** proiettile con velocità alla bocca per arma e gravità `g_eff` per profilo; drag lineare opzionale per arma. **Niente hitscan**: il pubblico è BF/CoD.
 - **Impatto sull'allenamento:** a distanze medio-lunghe il *leading* (anticipo) su bersagli mobili è un'abilità reale nei giochi, e la allena solo un modello a proiettile.
 
 ## 4. Rinculo, dispersione e precisione
